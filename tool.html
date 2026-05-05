@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能工具 | 金融智能服务平台</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"Microsoft Yahei",sans-serif;background:#f5f7fa;color:#2d3748;}
+        header{background:#0f2c4e;padding:1rem 5%;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+        .logo{color:#fff;font-size:22px;font-weight:bold;}
+        nav a{color:#cbd5e0;text-decoration:none;margin-left:28px;font-size:15px;transition:0.3s;}
+        nav a:hover{color:#fff;}
+        .container{max-width:1200px;margin:40px auto;padding:0 5%;}
+        h2{color:#0f2c4e;margin-bottom:20px;border-left:4px solid #2b6cb0;padding-left:12px;}
+        .card{background:#fff;border-radius:10px;padding:25px;margin:15px 0;box-shadow:0 4px 15px rgba(0,0,0,0.05);}
+        .calculator {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2c5282;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ebf8ff;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <div class="logo">金融智能服务平台</div>
+            <nav>
+                <a href="index.html">平台首页</a>
+                <a href="market.html">行情中心</a>
+                <a href="kline.html">数据分析</a>
+                <a href="tool.html">智能工具</a>
+                <a href="study.html">投研资讯</a>
+                <a href="trade.html">交易管理</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>金融智能测算工具箱</h2>
+            <p>集成金融行业常用量化测算模型，支持资产复利测算、收益率推演、仓位配比测算、风险系数评估，满足个人及标准化投顾业务测算需求。</p>
+        </div>
+        <div class="card">
+            <h2>复利终值计算器</h2>
+            <div class="calculator">
+                <div class="input-group">
+                    <label for="principal">本金 (元)</label>
+                    <input type="number" id="principal" placeholder="请输入本金" value="10000">
+                </div>
+                <div class="input-group">
+                    <label for="rate">年利率 (%)</label>
+                    <input type="number" id="rate" placeholder="请输入年利率" step="0.01" value="5">
+                </div>
+                <div class="input-group">
+                    <label for="years">投资年限</label>
+                    <input type="number" id="years" placeholder="请输入年限" value="10">
+                </div>
+                <button onclick="calculateCompoundInterest()">计算本息和</button>
+                <div id="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateCompoundInterest() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+            const years = parseInt(document.getElementById('years').value);
+            
+            if (isNaN(principal) || isNaN(rate) || isNaN(years)) {
+                document.getElementById('result').innerText = "请输入有效的数字！";
+                return;
+            }
+            
+            const amount = principal * Math.pow((1 + rate), years);
+            document.getElementById('result').innerText = `本息和：${amount.toFixed(2)} 元`;
+        }
+    </script>
+</body>
+</html>

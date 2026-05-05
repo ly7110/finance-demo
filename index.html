@@ -3,50 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>金融智能服务平台 | 专业资产管理系统</title>
+    <title>Finance Demo - 金融学习与工具平台</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;}
-        body{font-family:"Microsoft Yahei",sans-serif;background:#f5f7fa;color:#2d3748;line-height:1.6;}
-        header{background:#0f2c4e;padding:1rem 5%;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
-        .nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
-        .logo{color:#fff;font-size:22px;font-weight:bold;letter-spacing:1px;}
-        nav a{color:#cbd5e0;text-decoration:none;margin-left:28px;font-size:15px;transition:0.3s;}
-        nav a:hover{color:#ffffff;}
-        .container{max-width:1200px;margin:40px auto;padding:0 5%;}
-        h2{color:#0f2c4e;margin-bottom:20px;border-left:4px solid #2b6cb0;padding-left:12px;}
-        .card{background:#fff;border-radius:10px;padding:25px;margin:15px 0;box-shadow:0 4px 15px rgba(0,0,0,0.05);}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+        }
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="nav-wrap">
-            <div class="logo">金融智能服务平台</div>
-            <nav>
-                <a href="index.html">平台首页</a>
-                <a href="market.html">行情中心</a>
-                <a href="kline.html">数据分析</a>
-                <a href="tool.html">智能工具</a>
-                <a href="study.html">投研资讯</a>
-                <a href="trade.html">交易管理</a>
-            </nav>
-        </div>
+        <h1>Finance Demo 金融平台</h1>
+        <p>学习金融知识、使用实用工具、体验模拟交易</p>
     </header>
 
     <div class="container">
-        <div class="card">
-            <h2>平台概述</h2>
-            <p>金融智能服务平台，面向专业投资者与机构用户，整合市场行情、量化分析、智能测算、资产配置、交易管理一体化金融服务能力，依托数据模型实现标准化金融业务线上化管理。</p>
-        </div>
-
-        <div class="card">
-            <h2>核心能力</h2>
-            <ul style="padding-left:20px;margin-top:10px;">
-                <li>全球市场实时行情聚合与趋势监测</li>
-                <li>K线走势量化分析与技术形态研判</li>
-                <li>金融收益、风控类智能测算工具</li>
-                <li>专业投研报告与市场深度资讯</li>
-                <li>交易台账标准化管理与数据复盘</li>
-            </ul>
+        <div class="card-grid">
+            <a href="./study.html" class="card">
+                <h3>📚 金融学习</h3>
+                <p>从入门到进阶，系统学习理财、K线分析等金融知识</p>
+            </a>
+            <a href="./tool.html" class="card">
+                <h3>🧮 金融工具</h3>
+                <p>房贷计算器、收益计算器等实用工具，帮你轻松算清账</p>
+            </a>
+            <a href="./kline.html" class="card">
+                <h3>📈 K线行情</h3>
+                <p>查看模拟K线图，学习技术分析的基础方法</p>
+            </a>
+            <a href="./market.html" class="card">
+                <h3>📊 市场数据</h3>
+                <p>了解市场大盘、行业数据，把握市场趋势</p>
+            </a>
+            <a href="./trade.html" class="card">
+                <h3>💹 交易模拟</h3>
+                <p>零成本体验交易流程，练习你的投资策略</p>
+            </a>
         </div>
     </div>
 </body>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行情中心 | 金融智能服务平台</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"Microsoft Yahei",sans-serif;background:#f5f7fa;color:#2d3748;}
+        header{background:#0f2c4e;padding:1rem 5%;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+        .logo{color:#fff;font-size:22px;font-weight:bold;}
+        nav a{color:#cbd5e0;text-decoration:none;margin-left:28px;font-size:15px;transition:0.3s;}
+        nav a:hover{color:#fff;}
+        .container{max-width:1200px;margin:40px auto;padding:0 5%;}
+        h2{color:#0f2c4e;margin-bottom:20px;border-left:4px solid #2b6cb0;padding-left:12px;}
+        .card{background:#fff;border-radius:10px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,0.05);}
+        table{width:100%;border-collapse:collapse;margin-top:15px;}
+        th,td{border:1px solid #e2e8f0;padding:12px;text-align:center;font-size:15px;}
+        th{background:#0f2c4e;color:#fff;font-weight:normal;}
+        .rise{color:#c53030;}
+        .fall{color:#2f855a;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <div class="logo">金融智能服务平台</div>
+            <nav>
+                <a href="index.html">平台首页</a>
+                <a href="market.html">行情中心</a>
+                <a href="kline.html">数据分析</a>
+                <a href="tool.html">智能工具</a>
+                <a href="study.html">投研资讯</a>
+                <a href="trade.html">交易管理</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>大类资产行情数据</h2>
+            <table>
+                <tr>
+                    <th>标的指数</th>
+                    <th>最新点位</th>
+                    <th>涨跌额</th>
+                    <th>涨跌幅</th>
+                </tr>
+                <tr>
+                    <td>上证综合指数</td>
+                    <td>3215.68</td>
+                    <td class="rise">+28.36</td>
+                    <td class="rise">+0.89%</td>
+                </tr>
+                <tr>
+                    <td>深证成份指数</td>
+                    <td>10486.25</td>
+                    <td class="fall">-16.52</td>
+                    <td class="fall">-0.16%</td>
+                </tr>
+                <tr>
+                    <td>沪深300指数</td>
+                    <td>4012.33</td>
+                    <td class="rise">+35.17</td>
+                    <td class="rise">+0.88%</td>
+                </tr>
+                <tr>
+                    <td>科创50指数</td>
+                    <td>926.70</td>
+                    <td class="rise">+12.41</td>
+                    <td class="rise">+1.36%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

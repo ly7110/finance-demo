@@ -3,99 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>数据分析 | 金融智能服务平台</title>
+    <title>K线分析</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;}
-        body{font-family:"Microsoft Yahei",sans-serif;background:#f5f7fa;color:#2d3748;}
-        header{background:#0f2c4e;padding:1rem 5%;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
-        .nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
-        .logo{color:#fff;font-size:22px;font-weight:bold;}
-        nav a{color:#cbd5e0;text-decoration:none;margin-left:28px;font-size:15px;transition:0.3s;}
-        nav a:hover{color:#fff;}
-        .container{max-width:1200px;margin:40px auto;padding:0 5%;}
-        h2{color:#0f2c4e;margin-bottom:20px;border-left:4px solid #2b6cb0;padding-left:12px;}
-        .card{background:#fff;border-radius:10px;padding:25px;margin:15px 0;box-shadow:0 4px 15px rgba(0,0,0,0.05);}
-        #klineChart {
-            width: 100%;
-            height: 400px;
-        }
+        *{margin:0;padding:0;}
+        body{font-family:微软雅黑;}
+        .nav{background:#00529b;padding:15px;text-align:center;}
+        .nav a{color:#fff;text-decoration:none;margin:0 12px;}
+        .con{width:90%;margin:30px auto;}
+        h2{color:#00529b;margin:20px 0;text-align:center;}
+        canvas{width:100%;}
     </style>
 </head>
 <body>
-    <header>
-        <div class="nav-wrap">
-            <div class="logo">金融智能服务平台</div>
-            <nav>
-                <a href="index.html">平台首页</a>
-                <a href="market.html">行情中心</a>
-                <a href="kline.html">数据分析</a>
-                <a href="tool.html">智能工具</a>
-                <a href="study.html">投研资讯</a>
-                <a href="trade.html">交易管理</a>
-            </nav>
-        </div>
-    </header>
-
-    <div class="container">
-        <div class="card">
-            <h2>K线量化分析体系</h2>
-            <p>K线图表为金融市场核心技术分析载体，基于开盘价、收盘价、最高价、最低价四维数据，研判多周期价格运行趋势、支撑压力区间与资金博弈结构。</p>
-        </div>
-        <div class="card">
-            <h2>技术分析维度</h2>
-            <ul style="padding-left:20px;margin-top:10px;">
-                <li>周期划分：分时、日线、周线、月线多周期共振分析</li>
-                <li>形态研判：反转形态、持续形态、震荡形态识别</li>
-                <li>指标叠加：均线系统、波动率、量价结构综合验证</li>
-                <li>风控判定：关键压力位、支撑位量化划定</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h2>模拟K线走势</h2>
-            <canvas id="klineChart"></canvas>
-        </div>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="market.html">市场行情</a>
+        <a href="trade.html">交易记录</a>
+        <a href="kline.html">K线分析</a>
+        <a href="tools.html">实用工具</a>
+        <a href="study.html">学习资料</a>
+    </div>
+    <div class="con">
+        <h2>大盘指数K线走势分析</h2>
+        <p style="text-align:center;">数据时间：2026年4月30日 节前交易日</p>
+        <canvas id="klineChart"></canvas>
     </div>
 
     <script>
         const ctx = document.getElementById('klineChart').getContext('2d');
-        const klineChart = new Chart(ctx, {
+        new Chart(ctx, {
             type: 'line',
             data: {
-                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                labels: ['4.25','4.26','4.27','4.28','4.29','4.30'],
                 datasets: [{
-                    label: '模拟指数走势',
-                    data: [3000, 3150, 3080, 3200, 3180, 3250],
-                    borderColor: '#2b6cb0',
-                    backgroundColor: 'rgba(43, 108, 176, 0.1)',
-                    tension: 0.3,
-                    fill: true
+                    label: '上证指数走势',
+                    data: [4088,4095,4102,4105,4107,4112.16],
+                    borderColor: 'red',
+                    fill:false
                 }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        mode: 'index',
-                        intersect: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: false,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
             }
         });
     </script>
